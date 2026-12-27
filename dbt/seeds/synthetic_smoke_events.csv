@@ -1,0 +1,6 @@
+event_id,event_date,category,amount
+1,2026-01-05,alpha,10.50
+2,2026-01-06,beta,20.00
+3,2026-02-01,alpha,5.25
+4,2026-02-15,beta,7.75
+5,2026-03-03,alpha,100.00

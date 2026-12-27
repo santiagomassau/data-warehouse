@@ -1,0 +1,8 @@
+version: 2
+
+models:
+  - name: stg_smoke__events
+    description: Synthetic smoke test events. Delete when the dataset is chosen.
+    columns:
+      - name: event_id
+        data_tests: [unique, not_null]

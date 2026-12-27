@@ -1,0 +1,11 @@
+version: 2
+
+seeds:
+  - name: synthetic_smoke_events
+    description: Synthetic rows that prove the pipeline works. Delete when the dataset is chosen.
+    config:
+      column_types:
+        event_id: integer
+        event_date: date
+        category: varchar
+        amount: numeric(12,2)

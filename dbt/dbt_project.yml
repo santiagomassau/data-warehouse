@@ -1,0 +1,25 @@
+name: data_warehouse
+version: "0.1.0"
+profile: data_warehouse
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+test-paths: ["tests"]
+clean-targets: ["target", "dbt_packages"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  data_warehouse:
+    staging:
+      +schema: stg
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  data_warehouse:
+    +schema: seeds
