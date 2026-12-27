@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: metricflow_time_spine
+    description: One row per day. MetricFlow joins to it for time-based metrics.
+    config:
+      contract:
+        enforced: true
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        description: Calendar day.
+        data_type: date
+        granularity: day
+        data_tests: [unique, not_null]
+
+  - name: fct_smoke_events
+    description: One row per synthetic event. Delete when the dataset is chosen.
+    config:
+      contract:
+        enforced: true
+    semantic_model:
+      enabled: true
+    agg_time_dimension: event_date
+    columns:
+      - name: event_id
+        description: Event key.
+        data_type: integer
+        entity:
+          type: primary
+          name: smoke_event
+        data_tests: [unique, not_null]
+      - name: event_date
+        description: Day of the event.
+        data_type: date
+        granularity: day
+        dimension:
+          type: time
+        data_tests: [not_null]
+      - name: category
+        description: Synthetic category.
+        data_type: varchar
+        dimension:
+          type: categorical
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["alpha", "beta"]
+      - name: amount
+        description: Synthetic amount.
+        data_type: numeric(12,2)
+    metrics:
+      - name: smoke_total_amount
+        label: Smoke total amount
+        description: Sum of the synthetic amounts.
+        type: simple
+        agg: sum
+        expr: amount

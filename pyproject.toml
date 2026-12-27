@@ -1,0 +1,16 @@
+[project]
+name = "data-warehouse"
+version = "0.1.0"
+description = "Analytics engineering portfolio project: dbt on Snowflake and DuckDB"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "dbt-core>=1.12,<1.13",
+    "dbt-duckdb>=1.12,<1.13",
+    "dbt-snowflake>=1.12,<1.13",
+    "dbt-metricflow>=0.16,<0.17",
+    "sqlfluff",
+    "sqlfluff-templater-dbt",
+]
+
+[tool.uv]
+package = false

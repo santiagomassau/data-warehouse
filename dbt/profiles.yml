@@ -1,0 +1,21 @@
+# Safe to commit: every secret or account value comes from an environment variable.
+# The snowflake defaults are placeholders, enough for `dbt parse` with no account.
+data_warehouse:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('DUCKDB_PATH', 'target/local.duckdb') }}"
+      schema: main
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', 'placeholder') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', 'placeholder') }}"
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', 'placeholder.p8') }}"
+      role: TRANSFORMER
+      database: ANALYTICS
+      warehouse: WH_XS
+      schema: STG
+      threads: 4
+      query_tag: dbt
